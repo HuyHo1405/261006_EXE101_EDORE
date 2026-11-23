@@ -238,18 +238,18 @@ function UserProfileContent() {
                 name={profile?.fullName || authUser?.name || "E"}
                 variant={isPro ? "pro" : "free"}
                 size={64}
-                className="shadow-sm border-2 border-white ring-2 ring-gray-50"
+                className="shadow-sm border-2 border-white dark:border-slate-800 ring-2 ring-gray-50 dark:ring-slate-800/70"
               />
               <div>
                 <h1 className="text-2xl font-extrabold font-header text-gray-900 dark:text-slate-100 tracking-tight uppercase">
                   {profile?.fullName || authUser?.name || "HỒ SƠ NGƯỜI DÙNG"}
                 </h1>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="text-xs font-mono font-bold text-gray-500 uppercase">
+                  <span className="text-xs font-mono font-bold text-gray-500 dark:text-slate-400 uppercase">
                     {profile?.email || authUser?.email || "Chưa cập nhật email"}
                   </span>
-                  <span className="w-1 h-1 rounded-full bg-gray-300" />
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="w-1 h-1 rounded-full bg-gray-300 dark:bg-slate-600" />
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">
                     {subStatus?.planName || "MIỄN PHÍ"}
                   </span>
                 </div>
@@ -258,7 +258,7 @@ function UserProfileContent() {
 
             {/* Action / Vai trò */}
             <div className="flex flex-wrap items-center gap-3">
-              <span className="px-3.5 py-1.5 rounded-full bg-gray-50 border border-gray-200 text-gray-600 text-xs font-mono font-bold flex items-center gap-1.5">
+              <span className="px-3.5 py-1.5 rounded-full bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300 text-xs font-mono font-bold flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5 text-[var(--color-secondary-500,#f28c0f)]" />
                 {profile?.role || authUser?.roles?.[0] || "USER"}
               </span>
@@ -271,7 +271,7 @@ function UserProfileContent() {
               onClick={() => handleTabChange("profile")}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-md,8px)] text-sm font-bold transition-all ${activeTab === "profile"
                 ? "bg-[var(--color-primary-500,#034ce4)] text-white shadow-sm"
-                : "text-gray-600 dark:text-slate-300 hover:bg-gray-200/60 dark:hover:bg-slate-800/70"
+                : "text-gray-600 dark:text-slate-300 hover:bg-gray-200/60 dark:hover:bg-slate-700/70"
                 }`}
             >
               <User className="w-4 h-4" /> Tổng quan tài khoản
@@ -281,7 +281,7 @@ function UserProfileContent() {
               onClick={() => handleTabChange("transactions")}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-md,8px)] text-sm font-bold transition-all ${activeTab === "transactions"
                 ? "bg-[var(--color-primary-500,#034ce4)] text-white shadow-sm"
-                : "text-gray-600 dark:text-slate-300 hover:bg-gray-200/60 dark:hover:bg-slate-800/70"
+                : "text-gray-600 dark:text-slate-300 hover:bg-gray-200/60 dark:hover:bg-slate-700/70"
                 }`}
             >
               <CreditCard className="w-4 h-4" /> Lịch sử giao dịch
@@ -291,7 +291,7 @@ function UserProfileContent() {
               onClick={() => handleTabChange("settings")}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-md,8px)] text-sm font-bold transition-all ${activeTab === "settings"
                 ? "bg-[var(--color-primary-500,#034ce4)] text-white shadow-sm"
-                : "text-gray-600 dark:text-slate-300 hover:bg-gray-200/60 dark:hover:bg-slate-800/70"
+                : "text-gray-600 dark:text-slate-300 hover:bg-gray-200/60 dark:hover:bg-slate-700/70"
                 }`}
             >
               <Settings className="w-4 h-4" /> Cài đặt hệ thống
@@ -303,7 +303,7 @@ function UserProfileContent() {
             {loading ? (
             <div className="py-12 flex flex-col items-center justify-center space-y-3">
               <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
-              <p className="text-sm font-medium text-gray-600">Đang tải thông tin tài khoản...</p>
+              <p className="text-sm font-medium text-gray-600 dark:text-slate-400">Đang tải thông tin tài khoản...</p>
             </div>
           ) : (
             <>
@@ -317,12 +317,12 @@ function UserProfileContent() {
                         <h3 className="text-xl font-bold font-header uppercase tracking-wide text-gray-900 dark:text-slate-100">
                           THÔNG TIN TÀI KHOẢN
                         </h3>
-                        <p className="text-xs text-gray-500 mt-1">Cập nhật họ tên và số điện thoại liên hệ cá nhân.</p>
+                        <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">Cập nhật họ tên và số điện thoại liên hệ cá nhân.</p>
                       </div>
                       {!isEditingProfile && (
                         <button 
                           onClick={() => setIsEditingProfile(true)}
-                          className="p-2 -mr-2 text-gray-400 hover:text-[var(--color-primary-500,#034ce4)] hover:bg-gray-100 rounded-full transition-colors"
+                          className="p-2 -mr-2 text-gray-400 dark:text-slate-400 hover:text-[var(--color-primary-500,#034ce4)] dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors"
                           title="Chỉnh sửa thông tin"
                         >
                           <Edit2 className="w-4 h-4" />
@@ -332,10 +332,10 @@ function UserProfileContent() {
 
                     {msg && (
                       <div
-                        className={`p-4 rounded-[var(--radius-md,8px)] text-sm font-medium flex items-center gap-2 ${msg.type === "success" ? "bg-emerald-50 text-emerald-800 border border-emerald-200" : "bg-red-50 text-red-800 border border-red-200"
+                        className={`p-4 rounded-[var(--radius-md,8px)] text-sm font-medium flex items-center gap-2 ${msg.type === "success" ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30" : "bg-red-50 dark:bg-red-500/15 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-500/30"
                           }`}
                       >
-                        {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 text-emerald-600" /> : <AlertCircle className="w-4 h-4 text-red-600" />}
+                        {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> : <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400" />}
                         {msg.text}
                       </div>
                     )}
@@ -343,26 +343,26 @@ function UserProfileContent() {
                     {!isEditingProfile ? (
                       <div className="space-y-6 pt-2">
                         <div>
-                          <label className="block text-[11px] font-mono uppercase font-bold text-gray-500 mb-1">
+                          <label className="block text-[11px] font-mono uppercase font-bold text-gray-500 dark:text-slate-400 mb-1">
                             Họ và tên
                           </label>
-                          <p className="text-sm font-semibold text-gray-900">
+                          <p className="text-sm font-semibold text-gray-900 dark:text-slate-100">
                             {fullName || "Chưa cập nhật"}
                           </p>
                         </div>
                         <div>
-                          <label className="block text-[11px] font-mono uppercase font-bold text-gray-500 mb-1">
+                          <label className="block text-[11px] font-mono uppercase font-bold text-gray-500 dark:text-slate-400 mb-1">
                             Email
                           </label>
-                          <p className="text-sm font-semibold text-gray-900">
+                          <p className="text-sm font-semibold text-gray-900 dark:text-slate-100">
                             {profile?.email || authUser?.email || "Chưa cập nhật"}
                           </p>
                         </div>
                         <div>
-                          <label className="block text-[11px] font-mono uppercase font-bold text-gray-500 mb-1">
+                          <label className="block text-[11px] font-mono uppercase font-bold text-gray-500 dark:text-slate-400 mb-1">
                             Số điện thoại
                           </label>
-                          <p className="text-sm font-semibold text-gray-900">
+                          <p className="text-sm font-semibold text-gray-900 dark:text-slate-100">
                             {phone || "Chưa cập nhật"}
                           </p>
                         </div>
@@ -381,7 +381,7 @@ function UserProfileContent() {
                     ) : (
                       <form onSubmit={handleUpdateProfile} className="space-y-4 pt-2">
                         <div>
-                          <label className="block text-xs font-mono uppercase font-bold text-gray-600 mb-1">
+                          <label className="block text-xs font-mono uppercase font-bold text-gray-600 dark:text-slate-300 mb-1">
                             Họ và tên
                           </label>
                           <input
@@ -389,25 +389,25 @@ function UserProfileContent() {
                             value={fullName}
                             onChange={(e) => setFullName(e.target.value)}
                             placeholder="Nhập họ và tên..."
-                            className="w-full px-4 py-2.5 rounded-[var(--radius-sm,6px)] border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-500,#034ce4)] text-sm font-sans"
+                            className="w-full px-4 py-2.5 rounded-[var(--radius-sm,6px)] border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-500,#034ce4)] dark:focus:border-blue-500 text-sm font-sans transition-colors"
                             required
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-mono uppercase font-bold text-gray-600 mb-1">
+                          <label className="block text-xs font-mono uppercase font-bold text-gray-600 dark:text-slate-300 mb-1">
                             Email (Không thể thay đổi)
                           </label>
                           <input
                             type="email"
                             value={profile?.email || authUser?.email || ""}
                             disabled
-                            className="w-full px-4 py-2.5 rounded-[var(--radius-sm,6px)] border border-gray-200 bg-gray-50 text-gray-500 text-sm font-sans cursor-not-allowed"
+                            className="w-full px-4 py-2.5 rounded-[var(--radius-sm,6px)] border border-gray-200 dark:border-slate-700/80 bg-gray-50 dark:bg-slate-800/50 text-gray-500 dark:text-slate-400 text-sm font-sans cursor-not-allowed"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-mono uppercase font-bold text-gray-600 mb-1">
+                          <label className="block text-xs font-mono uppercase font-bold text-gray-600 dark:text-slate-300 mb-1">
                             Số điện thoại
                           </label>
                           <input
@@ -415,7 +415,7 @@ function UserProfileContent() {
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             placeholder="0912..."
-                            className="w-full px-4 py-2.5 rounded-[var(--radius-sm,6px)] border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-500,#034ce4)] text-sm font-sans"
+                            className="w-full px-4 py-2.5 rounded-[var(--radius-sm,6px)] border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-500,#034ce4)] dark:focus:border-blue-500 text-sm font-sans transition-colors"
                           />
                         </div>
 
@@ -428,7 +428,7 @@ function UserProfileContent() {
                               setPhone(profile?.phone || "");
                               setMsg(null);
                             }}
-                            className="px-4 py-2.5 justify-center rounded-[var(--radius-md,8px)] border border-gray-300 hover:bg-gray-50 text-gray-700 font-bold text-sm transition-all flex items-center gap-2 shadow-sm"
+                            className="px-4 py-2.5 justify-center rounded-[var(--radius-md,8px)] border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 font-bold text-sm transition-all flex items-center gap-2 shadow-sm"
                           >
                             <X className="w-4 h-4" />
                             Hủy
@@ -451,13 +451,13 @@ function UserProfileContent() {
                   </div>
 
                   {/* Right Column: Quotas & Limits (col-span-7) */}
-                  <div className="lg:col-span-7 space-y-6 lg:pl-8 lg:border-l border-gray-100">
+                  <div className="lg:col-span-7 space-y-6 lg:pl-8 lg:border-l border-gray-100 dark:border-slate-800">
                     <div className="border-b border-gray-100 dark:border-slate-800 pb-4 flex flex-wrap items-center justify-between gap-4">
                       <div>
                         <h3 className="text-xl font-bold font-header uppercase tracking-wide text-gray-900 dark:text-slate-100">
                           GÓI DỊCH VỤ & LƯỢT SỬ DỤNG
                         </h3>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-gray-500 dark:text-slate-400">
                           Chi tiết gói dịch vụ đang hoạt động và số lượt soạn bài đã sử dụng.
                         </p>
                       </div>
@@ -486,20 +486,20 @@ function UserProfileContent() {
                         </div>
                       </div>
                     ) : (
-                      <div className="shadow-sm border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-[var(--radius-lg,12px)] p-5 flex flex-col justify-center relative">
+                      <div className="shadow-sm border border-gray-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/50 rounded-[var(--radius-lg,12px)] p-5 flex flex-col justify-center relative">
                         <div className="flex justify-between items-start">
                           <div>
                             <h2 className="text-xl font-extrabold font-header uppercase text-gray-900 dark:text-slate-100 tracking-wide mb-1">
                               {subStatus?.planName || "GÓI MIỄN PHÍ"}
                             </h2>
-                            <p className="text-xs text-gray-500 mb-3 max-w-sm">
+                            <p className="text-xs text-gray-500 dark:text-slate-400 mb-3 max-w-sm">
                               {subStatus?.planDescription || "Gói cơ bản trải nghiệm tạo bộ bài giảng AI."}
                             </p>
                           </div>
                           <button 
                             onClick={handleUpgradeToPro}
                             disabled={isCheckingOut}
-                            className="px-3 py-1.5 text-xs font-bold bg-[var(--color-primary-50,#eff4ff)] text-[var(--color-primary-600,#0240c0)] rounded flex items-center gap-1 hover:bg-[var(--color-primary-100,#dbeafe)] transition-colors border border-[var(--color-primary-100,#dbeafe)] disabled:opacity-50 cursor-pointer"
+                            className="px-3 py-1.5 text-xs font-bold bg-[var(--color-primary-50,#eff4ff)] text-[var(--color-primary-600,#0240c0)] dark:text-blue-300 rounded flex items-center gap-1 hover:bg-[var(--color-primary-100,#dbeafe)] dark:hover:bg-blue-900/50 transition-colors border border-[var(--color-primary-100,#dbeafe)] dark:border-blue-500/30 disabled:opacity-50 cursor-pointer"
                           >
                             {isCheckingOut ? (
                               <>
@@ -511,7 +511,7 @@ function UserProfileContent() {
                             )}
                           </button>
                         </div>
-                        <div className="flex items-center gap-4 text-xs font-mono text-gray-500 border-t border-gray-100 pt-2.5">
+                        <div className="flex items-center gap-4 text-xs font-mono text-gray-500 dark:text-slate-400 border-t border-gray-100 dark:border-slate-700/80 pt-2.5">
                           <span>Bắt đầu: {formatDate(subStatus?.startDate)}</span>
                           <span>Hạn: {subStatus?.endDate ? formatDate(subStatus.endDate) : "Vĩnh viễn"}</span>
                         </div>
@@ -521,20 +521,20 @@ function UserProfileContent() {
                     {/* Quotas & Limits Progress (Shortened) */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {/* Course Quota */}
-                      <div className="p-4 rounded-[var(--radius-md,8px)] border border-gray-200 bg-gray-50 flex flex-col justify-center gap-2">
+                      <div className="p-4 rounded-[var(--radius-md,8px)] border border-gray-200 dark:border-slate-700/80 bg-gray-50 dark:bg-slate-800/50 flex flex-col justify-center gap-2">
                         <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-gray-800">
-                            <BookOpen className="w-3.5 h-3.5 text-[var(--color-primary-500,#034ce4)]" />
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-gray-800 dark:text-slate-200">
+                            <BookOpen className="w-3.5 h-3.5 text-[var(--color-primary-500,#034ce4)] dark:text-blue-400" />
                             <span>Bộ bài giảng</span>
                           </div>
-                          <span className="text-xs font-mono font-bold text-[var(--color-primary-600)]">
+                          <span className="text-xs font-mono font-bold text-[var(--color-primary-600)] dark:text-blue-400">
                             {subStatus?.currentCourseCount ?? 0} / {subStatus?.maxCourses ?? "∞"}
                           </span>
                         </div>
                         {subStatus?.maxCourses && (
-                          <div className="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden">
+                          <div className="w-full bg-gray-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
                             <div
-                              className="bg-[var(--color-primary-500,#034ce4)] h-full transition-all duration-500"
+                              className="bg-[var(--color-primary-500,#034ce4)] dark:bg-blue-500 h-full transition-all duration-500"
                               style={{ width: `${Math.min(100, ((subStatus.currentCourseCount || 0) / subStatus.maxCourses) * 100)}%` }}
                             />
                           </div>
@@ -542,13 +542,13 @@ function UserProfileContent() {
                       </div>
 
                       {/* Scripts per course limit */}
-                      <div className="p-4 rounded-[var(--radius-md,8px)] border border-gray-200 bg-gray-50 flex flex-col justify-center gap-2">
+                      <div className="p-4 rounded-[var(--radius-md,8px)] border border-gray-200 dark:border-slate-700/80 bg-gray-50 dark:bg-slate-800/50 flex flex-col justify-center gap-2">
                         <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-gray-800">
-                            <FileText className="w-3.5 h-3.5 text-[var(--color-primary-500,#034ce4)]" />
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-gray-800 dark:text-slate-200">
+                            <FileText className="w-3.5 h-3.5 text-[var(--color-primary-500,#034ce4)] dark:text-blue-400" />
                             <span>Bài viết AI / Khóa</span>
                           </div>
-                          <span className="text-xs font-mono font-bold text-[var(--color-primary-600)]">
+                          <span className="text-xs font-mono font-bold text-[var(--color-primary-600)] dark:text-blue-400">
                             {subStatus?.maxScriptsPerCourse ?? "∞"}
                           </span>
                         </div>
@@ -566,18 +566,18 @@ function UserProfileContent() {
                       <h3 className="text-xl font-bold font-header uppercase tracking-wide text-gray-900 dark:text-slate-100">
                         LỊCH SỬ GIAO DỊCH & ĐƠN HÀNG
                       </h3>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-gray-500 dark:text-slate-400">
                         Danh sách các đơn hàng nâng cấp dịch vụ và lịch sử nạp tiền thực tế.
                       </p>
                     </div>
 
                     {/* Status Filter Buttons */}
-                    <div className="flex items-center gap-1.5 bg-gray-100 p-1 rounded-[var(--radius-md,8px)] text-xs font-semibold">
+                    <div className="flex items-center gap-1.5 bg-gray-100 dark:bg-slate-800 border border-transparent dark:border-slate-700/80 p-1 rounded-[var(--radius-md,8px)] text-xs font-semibold">
                       {["ALL", "PAID", "PENDING", "CANCELLED"].map((st) => (
                         <button
                           key={st}
                           onClick={() => setStatusFilter(st)}
-                          className={`px-3 py-1.5 rounded-[var(--radius-sm,6px)] transition-all ${statusFilter === st ? "bg-white text-gray-900 shadow-sm font-bold" : "text-gray-600 hover:text-gray-900"
+                          className={`px-3 py-1.5 rounded-[var(--radius-sm,6px)] transition-all ${statusFilter === st ? "bg-white dark:bg-slate-900 text-gray-900 dark:text-slate-100 shadow-sm font-bold" : "text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-100"
                             }`}
                         >
                           {st === "ALL" ? "Tất cả" : st === "PAID" ? "Thành công" : st === "PENDING" ? "Chờ xử lý" : "Đã hủy"}
@@ -588,15 +588,15 @@ function UserProfileContent() {
 
                   {/* Transactions Table */}
                   {filteredOrders.length === 0 ? (
-                    <div className="text-center py-12 text-gray-500 space-y-2">
-                      <CreditCard className="w-10 h-10 text-gray-300 mx-auto" />
+                    <div className="text-center py-12 text-gray-500 dark:text-slate-400 space-y-2">
+                      <CreditCard className="w-10 h-10 text-gray-300 dark:text-slate-600 mx-auto" />
                       <p className="text-sm">Chưa ghi nhận giao dịch nào phù hợp với bộ lọc.</p>
                     </div>
                   ) : (
-                    <div className="overflow-x-auto rounded-[var(--radius-md,8px)] border border-gray-200">
+                    <div className="overflow-x-auto rounded-[var(--radius-md,8px)] border border-gray-200 dark:border-slate-800">
                       <table className="w-full text-left border-collapse">
                         <thead>
-                          <tr className="bg-gray-50 border-b border-gray-200 text-[11px] font-mono uppercase text-gray-500">
+                          <tr className="bg-gray-50 dark:bg-slate-800/60 border-b border-gray-200 dark:border-slate-800 text-[11px] font-mono uppercase text-gray-500 dark:text-slate-400">
                             <th className="py-3 px-4">Mã đơn hàng</th>
                             <th className="py-3 px-4">Gói cước</th>
                             <th className="py-3 px-4">Số tiền</th>
@@ -605,40 +605,40 @@ function UserProfileContent() {
                             <th className="py-3 px-4 text-right">Hành động</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-gray-100 text-sm">
+                        <tbody className="divide-y divide-gray-100 dark:divide-slate-800 text-sm">
                           {filteredOrders.map((ord) => (
-                            <tr key={ord.id} className="hover:bg-blue-50/30 transition-colors">
-                              <td className="py-3.5 px-4 font-mono font-bold text-gray-900">
+                            <tr key={ord.id} className="hover:bg-blue-50/30 dark:hover:bg-slate-800/50 transition-colors">
+                              <td className="py-3.5 px-4 font-mono font-bold text-gray-900 dark:text-slate-100">
                                 #{ord.gatewayOrderCode || ord.id.substring(0, 8)}
                               </td>
-                              <td className="py-3.5 px-4 font-semibold text-gray-800">
+                              <td className="py-3.5 px-4 font-semibold text-gray-800 dark:text-slate-200">
                                 {ord.subscriptionPlanName}
                               </td>
-                              <td className="py-3.5 px-4 font-mono font-bold text-[var(--color-primary-500,#034ce4)]">
+                              <td className="py-3.5 px-4 font-mono font-bold text-[var(--color-primary-500,#034ce4)] dark:text-blue-400">
                                 {formatCurrency(ord.amount)}
                               </td>
-                              <td className="py-3.5 px-4 text-xs text-gray-600 font-sans">
+                              <td className="py-3.5 px-4 text-xs text-gray-600 dark:text-slate-400 font-sans">
                                 {formatDate(ord.createdAt)}
                               </td>
                               <td className="py-3.5 px-4">
                                 {ord.status === "PAID" ? (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                                    <CheckCircle2 className="w-3 h-3 text-emerald-600" /> THÀNH CÔNG
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">
+                                    <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> THÀNH CÔNG
                                   </span>
                                 ) : ord.status === "PENDING" ? (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                                    <Clock className="w-3 h-3 text-amber-600" /> CHỜ XỬ LÝ
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">
+                                    <Clock className="w-3 h-3 text-amber-600 dark:text-amber-400" /> CHỜ XỬ LÝ
                                   </span>
                                 ) : (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-100 text-gray-600 border border-gray-200">
-                                    <XCircle className="w-3 h-3 text-gray-500" /> {ord.status}
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 border border-gray-200 dark:border-slate-700">
+                                    <XCircle className="w-3 h-3 text-gray-500 dark:text-slate-400" /> {ord.status}
                                   </span>
                                 )}
                               </td>
                               <td className="py-3.5 px-4 text-right">
                                 <button
                                   onClick={() => setSelectedOrder(ord)}
-                                  className="text-xs text-[var(--color-primary-500,#034ce4)] font-bold hover:underline"
+                                  className="text-xs text-[var(--color-primary-500,#034ce4)] dark:text-blue-400 font-bold hover:underline"
                                 >
                                   Chi tiết
                                 </button>
@@ -659,7 +659,7 @@ function UserProfileContent() {
                     <h3 className="text-xl font-bold font-header uppercase tracking-wide text-gray-900 dark:text-slate-100">
                       CÀI ĐẶT & TÙY CHỌN HỆ THỐNG
                     </h3>
-                    <p className="text-xs text-gray-500">Tùy chỉnh các tính năng hỗ trợ học thuật và giao diện người dùng.</p>
+                    <p className="text-xs text-gray-500 dark:text-slate-400">Tùy chỉnh các tính năng hỗ trợ học thuật và giao diện người dùng.</p>
                   </div>
 
                   <div className="space-y-4 max-w-2xl">
@@ -669,7 +669,7 @@ function UserProfileContent() {
                         <label className="text-sm font-bold text-gray-900 dark:text-slate-100 font-sans block">
                           Tự động Xác minh Fact-check (Fact-check Verification)
                         </label>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-gray-500 dark:text-slate-400">
                           Tự động kiểm tra tính chính xác và tham chiếu tri thức cho bài viết được tạo từ AI.
                         </p>
                       </div>
@@ -678,7 +678,7 @@ function UserProfileContent() {
                         type="button"
                         disabled={savingSettings}
                         onClick={() => handleToggleFactCheck(!settings?.enableFactCheckVerification)}
-                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${settings?.enableFactCheckVerification ? "bg-[var(--color-primary-500,#034ce4)]" : "bg-gray-300"
+                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${settings?.enableFactCheckVerification ? "bg-[var(--color-primary-500,#034ce4)]" : "bg-gray-300 dark:bg-slate-700"
                           }`}
                       >
                         <span
@@ -714,42 +714,42 @@ function UserProfileContent() {
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white dark:bg-slate-900 rounded-[var(--radius-xl,16px)] max-w-lg w-full p-6 space-y-4 shadow-2xl animate-scale-up border border-gray-100 dark:border-slate-800 text-slate-900 dark:text-slate-100">
             <div className="flex items-center justify-between border-b border-gray-100 dark:border-slate-800 pb-3">
-              <h4 className="text-lg font-bold font-header uppercase text-gray-900">
+              <h4 className="text-lg font-bold font-header uppercase text-gray-900 dark:text-slate-100">
                 CHI TIẾT ĐƠN HÀNG #{selectedOrder.gatewayOrderCode || selectedOrder.id.substring(0, 8)}
               </h4>
               <button
                 onClick={() => setSelectedOrder(null)}
-                className="text-gray-400 hover:text-gray-600 text-lg font-bold"
+                className="text-gray-400 dark:text-slate-400 hover:text-gray-600 dark:hover:text-slate-200 text-lg font-bold"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-3 text-sm">
-              <div className="flex justify-between py-1.5 border-b border-gray-50">
-                <span className="text-gray-500 font-mono text-xs">Gói cước:</span>
-                <span className="font-bold text-gray-900">{selectedOrder.subscriptionPlanName}</span>
+              <div className="flex justify-between py-1.5 border-b border-gray-50 dark:border-slate-800">
+                <span className="text-gray-500 dark:text-slate-400 font-mono text-xs">Gói cước:</span>
+                <span className="font-bold text-gray-900 dark:text-slate-100">{selectedOrder.subscriptionPlanName}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-gray-50">
-                <span className="text-gray-500 font-mono text-xs">Số tiền:</span>
-                <span className="font-mono font-bold text-[var(--color-primary-500,#034ce4)]">
+              <div className="flex justify-between py-1.5 border-b border-gray-50 dark:border-slate-800">
+                <span className="text-gray-500 dark:text-slate-400 font-mono text-xs">Số tiền:</span>
+                <span className="font-mono font-bold text-[var(--color-primary-500,#034ce4)] dark:text-blue-400">
                   {formatCurrency(selectedOrder.amount)}
                 </span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-gray-50">
-                <span className="text-gray-500 font-mono text-xs">Trạng thái:</span>
-                <span className="font-bold text-emerald-600">{selectedOrder.status}</span>
+              <div className="flex justify-between py-1.5 border-b border-gray-50 dark:border-slate-800">
+                <span className="text-gray-500 dark:text-slate-400 font-mono text-xs">Trạng thái:</span>
+                <span className="font-bold text-emerald-600 dark:text-emerald-400">{selectedOrder.status}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-gray-50">
-                <span className="text-gray-500 font-mono text-xs">Ngày khởi tạo:</span>
-                <span className="text-gray-700">{formatDate(selectedOrder.createdAt)}</span>
+              <div className="flex justify-between py-1.5 border-b border-gray-50 dark:border-slate-800">
+                <span className="text-gray-500 dark:text-slate-400 font-mono text-xs">Ngày khởi tạo:</span>
+                <span className="text-gray-700 dark:text-slate-200">{formatDate(selectedOrder.createdAt)}</span>
               </div>
             </div>
 
             <div className="pt-2 text-right">
               <button
                 onClick={() => setSelectedOrder(null)}
-                className="px-4 py-2 rounded-[var(--radius-md,8px)] bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold text-xs"
+                className="px-4 py-2 rounded-[var(--radius-md,8px)] bg-gray-200 dark:bg-slate-800 hover:bg-gray-300 dark:hover:bg-slate-700 text-gray-800 dark:text-slate-200 border border-transparent dark:border-slate-700 font-bold text-xs"
               >
                 Đóng
               </button>
@@ -763,7 +763,7 @@ function UserProfileContent() {
 
 export default function UserProfilePage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-gray-500 font-mono text-sm">Đang tải thông tin tài khoản...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[var(--color-neutral-50,#fafafa)] dark:bg-slate-950 p-12 text-center text-gray-500 dark:text-slate-400 font-mono text-sm">Đang tải thông tin tài khoản...</div>}>
       <UserProfileContent />
     </Suspense>
   );
