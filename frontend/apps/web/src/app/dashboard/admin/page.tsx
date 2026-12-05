@@ -13,11 +13,9 @@ import {
   RefreshCw,
   Search,
   Filter,
-  DollarSign,
   BookOpen,
   ArrowUpRight,
   ShieldCheck,
-  Activity,
   Layers,
   Globe,
   BarChart3,
@@ -28,7 +26,6 @@ import {
   Compass,
   FileText,
   Calendar,
-  Percent,
   Radio,
   ExternalLink,
   Shield,
@@ -42,7 +39,6 @@ import {
 import { useAuthStore } from "@/features/auth/stores/useAuthStore";
 import {
   adminDashboardService,
-  AdminDashboardMetrics,
   AdminUserResponse,
 } from "@/features/admin/api/adminDashboardService";
 import { OrderResponseDTO, PaymentResponseDTO } from "@edore/types";
@@ -78,9 +74,6 @@ export default function AdminDashboardPage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [timeRange, setTimeRange] = useState<string>("7d");
   const [isBackendConnected, setIsBackendConnected] = useState<boolean>(false);
-
-  // Metrics
-  const [metrics, setMetrics] = useState<AdminDashboardMetrics | null>(null);
 
   // Orders
   const [allOrders, setAllOrders] = useState<OrderResponseDTO[]>([]);
@@ -210,15 +203,13 @@ export default function AdminDashboardPage() {
   const loadData = async () => {
     try {
       setLoading(true);
-      const [met, ordersPage, paymentsPage, usersPage] = await Promise.all([
-        adminDashboardService.getMetrics(),
+      const [ordersPage, paymentsPage, usersPage] = await Promise.all([
         adminDashboardService.getAllOrders(0, 100),
         adminDashboardService.getAllPayments(0, 100),
         adminDashboardService.getAllUsers(0, 100),
       ]);
 
       setIsBackendConnected(true);
-      setMetrics(met);
 
       // Gán dữ liệu thực tế 100% nhận từ API Backend
       setAllOrders(ordersPage.content || []);
@@ -494,79 +485,6 @@ export default function AdminDashboardPage() {
             </div>
           </div>
         )}
-
-        {/* ── TOP 4 EXECUTIVE KPI SUMMARY CARDS ─────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Card 1: Doanh thu thực */}
-          <div className="p-5 rounded-2xl bg-white border border-[var(--color-neutral-200,#d9d9d9)] shadow-xs space-y-2.5 hover:shadow-md transition-shadow">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono uppercase font-bold text-gray-500">TỔNG DOANH THU THỰC</span>
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[var(--color-tertiary-500,#12ab83)] flex items-center justify-center">
-                <DollarSign className="w-5 h-5" />
-              </div>
-            </div>
-            <div>
-              <h3 className="text-2xl font-extrabold font-mono text-gray-900 tracking-tight">
-                {loading ? "..." : formatCurrency(metrics?.totalRevenue || 0)}
-              </h3>
-              <p className="text-xs text-emerald-600 font-semibold mt-1 flex items-center gap-1">
-                <TrendingUp className="w-3.5 h-3.5" /> MRR: {formatCurrency(metrics?.mrr || 0)}
-              </p>
-            </div>
-          </div>
-
-          {/* Card 2: Số lượt mua gói & tỷ lệ hoàn tất */}
-          <div className="p-5 rounded-2xl bg-white border border-[var(--color-neutral-200,#d9d9d9)] shadow-xs space-y-2.5 hover:shadow-md transition-shadow">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono uppercase font-bold text-gray-500">ĐƠN HÀNG MUA GÓI</span>
-              <div className="w-9 h-9 rounded-xl bg-blue-50 text-[var(--color-primary-500,#034ce4)] flex items-center justify-center">
-                <CreditCard className="w-5 h-5" />
-              </div>
-            </div>
-            <div>
-              <h3 className="text-2xl font-extrabold font-mono text-gray-900 tracking-tight">
-                {loading ? "..." : `${metrics?.paidOrdersCount || 0} / ${metrics?.totalOrders || 0}`}
-              </h3>
-              <p className="text-xs text-blue-600 font-semibold mt-1 flex items-center gap-1">
-                <Percent className="w-3.5 h-3.5" /> Hoàn tất: {metrics?.conversionRate || 0}%
-              </p>
-            </div>
-          </div>
-
-          {/* Card 3: Giao dịch thanh toán */}
-          <div className="p-5 rounded-2xl bg-white border border-[var(--color-neutral-200,#d9d9d9)] shadow-xs space-y-2.5 hover:shadow-md transition-shadow">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono uppercase font-bold text-gray-500">GIAO DỊCH THANH TOÁN</span>
-              <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                <Activity className="w-5 h-5" />
-              </div>
-            </div>
-            <div>
-              <h3 className="text-2xl font-extrabold font-mono text-gray-900 tracking-tight">
-                {loading ? "..." : allPayments.length}
-              </h3>
-              <p className="text-xs text-indigo-600 font-semibold mt-1 flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Thành công: {allPayments.filter((p) => p.status === "SUCCESS").length}
-              </p>
-            </div>
-          </div>
-
-          {/* Card 4: Tổng người dùng hệ thống */}
-          <div className="p-5 rounded-2xl bg-white border border-[var(--color-neutral-200,#d9d9d9)] shadow-xs space-y-2.5 hover:shadow-md transition-shadow">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono uppercase font-bold text-gray-500">TỔNG NGƯỜI DÙNG</span>
-              <div className="w-9 h-9 rounded-xl bg-amber-50 text-[var(--color-secondary-500,#f28c0f)] flex items-center justify-center">
-                <Users className="w-5 h-5" />
-              </div>
-            </div>
-            <div>
-              <h3 className="text-2xl font-extrabold font-mono text-gray-900 tracking-tight">
-                {loading ? "..." : metrics?.totalUsers || allUsers.length || 0}
-              </h3>
-              <p className="text-xs text-gray-500 font-medium mt-1">Tài khoản giáo viên & quản trị</p>
-            </div>
-          </div>
-        </div>
 
         {/* ── 3 TABS NAVIGATION ─────────────────────────────────────────────────── */}
         <div className="bg-white rounded-2xl border border-[var(--color-neutral-200,#d9d9d9)] p-2 shadow-xs flex items-center gap-1 overflow-x-auto">
